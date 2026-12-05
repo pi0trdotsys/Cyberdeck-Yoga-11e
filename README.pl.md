@@ -1,18 +1,20 @@
 <div align="center">
 
-# yoga11e-cyberdeck
+# Cyberdeck Yoga 11e
 
-**Dziesięcioletni Lenovo Yoga 11e, okrojony do czystego terminalowego dashboardu.**
+**Minimalist TTY dashboard turning a Lenovo Yoga 11e into a cyberdeck · Minimalistyczny dashboard TTY zmieniający Lenovo Yoga 11e w cyberdeck**
+
+Dziesięcioletni Lenovo Yoga 11e, okrojony do czystego terminalowego dashboardu.
 
 Bez X11. Bez Waylanda. Bez środowiska graficznego. Tylko `tty1`, `tmux` i Python.
+
+[🇬🇧 English](README.md) · 🇵🇱 Polski
 
 [![Debian](https://img.shields.io/badge/Debian-13_trixie-A81D33?style=flat-square&logo=debian&logoColor=white)](https://www.debian.org/)
 [![Python](https://img.shields.io/badge/Python-3-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
 [![tmux](https://img.shields.io/badge/tmux-persistent_session-1BB91F?style=flat-square&logo=tmux&logoColor=white)](https://github.com/tmux/tmux)
 [![Tailscale](https://img.shields.io/badge/Tailscale-mesh_networking-4B5BFF?style=flat-square&logo=tailscale&logoColor=white)](https://tailscale.com/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-000000?style=flat-square)](LICENSE)
-
-[🇬🇧 English](README.md)&nbsp;&nbsp;|&nbsp;&nbsp;🇵🇱 Polski
+[![License](https://img.shields.io/github/license/pi0trdotsys/Cyberdeck-Yoga-11e?style=flat-square)](LICENSE)
 
 </div>
 
@@ -20,7 +22,7 @@ Bez X11. Bez Waylanda. Bez środowiska graficznego. Tylko `tty1`, `tmux` i Pytho
 
 ## Czym to jest
 
-`yoga11e-cyberdeck` zamienia starego Lenovo Yoga 11e (Bay Trail, Celeron N2940, 4 GB RAM) w
+`Cyberdeck-Yoga-11e` zamienia starego Lenovo Yoga 11e (Bay Trail, Celeron N2940, 4 GB RAM) w
 dedykowaną, stale włączoną konsolę terminalową — żywy dashboard systemowy, który bootuje prosto
 w pełnoekranowy `tty1`, bez ekranu logowania, bez żadnej warstwy graficznej.
 
@@ -34,14 +36,6 @@ z baterią, dyskiem:
 
 ![Dashboard — pełny render](docs/dashboard-render.png)
 
-## Stos technologiczny
-
-- **Debian 13 (trixie)** — czysta konsola, bez żadnego serwera graficznego
-- **Python 3 + [`rich`](https://github.com/Textualize/rich)** — sam dashboard
-- **tmux** — sesja przetrwa rozłączenie SSH
-- **systemd** — autologin ograniczony wyłącznie do `tty1` (`tty2`–`tty6` zostają czystym loginem)
-- **Tailscale** — dostęp do reszty floty urządzeń, status widoczny na żywo na dashboardzie
-
 ## Funkcje
 
 - Panel informacji systemowych na żywo (OS, kernel, uptime, pakiety, CPU, pamięć, dysk, bateria)
@@ -52,6 +46,14 @@ z baterią, dyskiem:
 - Tabela najbardziej obciążających procesów
 - Panele ze skrótami / szybkimi komendami / historią ostatnich komend
 - Autologin ograniczony do `tty1` — pozostałe wirtualne terminale (`Alt`+`F2`..`F6`) zostają nietknięte do normalnej pracy
+
+## Stos technologiczny
+
+- **Debian 13 (trixie)** — czysta konsola, bez żadnego serwera graficznego
+- **Python 3 + [`rich`](https://github.com/Textualize/rich)** — sam dashboard
+- **tmux** — sesja przetrwa rozłączenie SSH
+- **systemd** — autologin ograniczony wyłącznie do `tty1` (`tty2`–`tty6` zostają czystym loginem)
+- **Tailscale** — dostęp do reszty floty urządzeń, status widoczny na żywo na dashboardzie
 
 ## Sprzęt
 
@@ -109,6 +111,10 @@ jakie pokazuje `tailscale status` w Twojej własnej sieci.
  server   orangepipc2  ...
 (ThinkCentre)
 ```
+
+## Status projektu
+
+Stabilny / niska aktywność.
 
 ## Licencja
 
