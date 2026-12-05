@@ -23,7 +23,7 @@ No X11. No Wayland. No desktop environment. Just `tty1`, `tmux`, and Python.
 ## What this is
 
 `Cyberdeck-Yoga-11e` turns an old Lenovo Yoga 11e (Bay Trail, Celeron N2940, 4 GB RAM) into a
-dedicated, always-on terminal console — a live system dashboard that boots directly into a
+dedicated, always-on terminal console - a live system dashboard that boots directly into a
 full-screen `tty1`, no login prompt, no graphical stack.
 
 It's built around a simple idea: the hardware is too weak and too old to run a modern desktop
@@ -31,29 +31,29 @@ comfortably, but it's more than capable of being a beautiful, information-dense 
 
 ## Screenshots
 
-The dashboard running on `tty1`, viewed over SSH — full SYSTEM MONITOR with
+The dashboard running on `tty1`, viewed over SSH - full SYSTEM MONITOR with
 battery, disk status:
 
-![Dashboard — full render](docs/dashboard-render.png)
+![Dashboard - full render](docs/dashboard-render.png)
 
 ## Features
 
 - Live system info panel (OS, kernel, uptime, packages, CPU, memory, disk, battery)
 - Debian ASCII logo, colored to match hardware/software state
-- Per-core CPU load, memory/swap/battery/disk bars — all threshold-colored (green → yellow → red)
+- Per-core CPU load, memory/swap/battery/disk bars - all threshold-colored (green → yellow → red)
 - Network throughput (up/down)
 - Live reachability check for other machines on the Tailscale mesh
 - Top processes table
 - Shortcuts / quick-commands / recent-commands reference panels
-- Autologin scoped to `tty1` — other virtual terminals (`Alt`+`F2`..`F6`) stay untouched for normal work
+- Autologin scoped to `tty1` - other virtual terminals (`Alt`+`F2`..`F6`) stay untouched for normal work
 
 ## Tech stack
 
-- **Debian 13 (trixie)** — pure console, no display server at all
-- **Python 3 + [`rich`](https://github.com/Textualize/rich)** — the dashboard itself
-- **tmux** — persistent session, survives SSH disconnects
-- **systemd** — autologin scoped to `tty1` only (`tty2`–`tty6` stay clean logins)
-- **Tailscale** — mesh access to the rest of the fleet, status shown live on the dashboard
+- **Debian 13 (trixie)** - pure console, no display server at all
+- **Python 3 + [`rich`](https://github.com/Textualize/rich)** - the dashboard itself
+- **tmux** - persistent session, survives SSH disconnects
+- **systemd** - autologin scoped to `tty1` only (`tty2`–`tty6` stay clean logins)
+- **Tailscale** - mesh access to the rest of the fleet, status shown live on the dashboard
 
 ## Hardware
 
@@ -67,7 +67,7 @@ battery, disk status:
 
 Bay Trail-era hardware has a reputation for being awkward under Linux. In practice, on Debian 13
 the only real friction points were:
-- `iw` lives in `/usr/sbin`, which isn't on a regular user's `$PATH` — call it with the full path
+- `iw` lives in `/usr/sbin`, which isn't on a regular user's `$PATH` - call it with the full path
 - WiFi firmware for the 7260 is already bundled via `non-free-firmware` in modern Debian installers
 - keep Ethernet and WiFi both under NetworkManager (`managed=true`), or you'll get inconsistent DNS
   when switching between them
@@ -118,4 +118,4 @@ Stable / low activity.
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT - see [LICENSE](LICENSE).
