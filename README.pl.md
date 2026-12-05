@@ -23,7 +23,7 @@ Bez X11. Bez Waylanda. Bez środowiska graficznego. Tylko `tty1`, `tmux` i Pytho
 ## Czym to jest
 
 `Cyberdeck-Yoga-11e` zamienia starego Lenovo Yoga 11e (Bay Trail, Celeron N2940, 4 GB RAM) w
-dedykowaną, stale włączoną konsolę terminalową — żywy dashboard systemowy, który bootuje prosto
+dedykowaną, stale włączoną konsolę terminalową - żywy dashboard systemowy, który bootuje prosto
 w pełnoekranowy `tty1`, bez ekranu logowania, bez żadnej warstwy graficznej.
 
 Pomysł jest prosty: sprzęt jest zbyt słaby i zbyt stary, żeby wygodnie udźwignąć nowoczesny
@@ -31,29 +31,29 @@ desktop, ale w zupełności wystarcza, żeby być estetycznym, gęstym w informa
 
 ## Zrzuty ekranu
 
-Dashboard działający na `tty1`, widziany przez SSH — pełny SYSTEM MONITOR
+Dashboard działający na `tty1`, widziany przez SSH - pełny SYSTEM MONITOR
 z baterią, dyskiem:
 
-![Dashboard — pełny render](docs/dashboard-render.png)
+![Dashboard - pełny render](docs/dashboard-render.png)
 
 ## Funkcje
 
 - Panel informacji systemowych na żywo (OS, kernel, uptime, pakiety, CPU, pamięć, dysk, bateria)
 - ASCII logo Debiana, kolorowane zgodnie ze stanem sprzętu/oprogramowania
-- Obciążenie per-rdzeń CPU, paski pamięci/swapu/baterii/dysku — kolorowane progowo (zielony → żółty → czerwony)
+- Obciążenie per-rdzeń CPU, paski pamięci/swapu/baterii/dysku - kolorowane progowo (zielony → żółty → czerwony)
 - Przepustowość sieci (up/down)
 - Sprawdzanie dostępności innych maszyn w sieci Tailscale na żywo
 - Tabela najbardziej obciążających procesów
 - Panele ze skrótami / szybkimi komendami / historią ostatnich komend
-- Autologin ograniczony do `tty1` — pozostałe wirtualne terminale (`Alt`+`F2`..`F6`) zostają nietknięte do normalnej pracy
+- Autologin ograniczony do `tty1` - pozostałe wirtualne terminale (`Alt`+`F2`..`F6`) zostają nietknięte do normalnej pracy
 
 ## Stos technologiczny
 
-- **Debian 13 (trixie)** — czysta konsola, bez żadnego serwera graficznego
-- **Python 3 + [`rich`](https://github.com/Textualize/rich)** — sam dashboard
-- **tmux** — sesja przetrwa rozłączenie SSH
-- **systemd** — autologin ograniczony wyłącznie do `tty1` (`tty2`–`tty6` zostają czystym loginem)
-- **Tailscale** — dostęp do reszty floty urządzeń, status widoczny na żywo na dashboardzie
+- **Debian 13 (trixie)** - czysta konsola, bez żadnego serwera graficznego
+- **Python 3 + [`rich`](https://github.com/Textualize/rich)** - sam dashboard
+- **tmux** - sesja przetrwa rozłączenie SSH
+- **systemd** - autologin ograniczony wyłącznie do `tty1` (`tty2`–`tty6` zostają czystym loginem)
+- **Tailscale** - dostęp do reszty floty urządzeń, status widoczny na żywo na dashboardzie
 
 ## Sprzęt
 
@@ -67,9 +67,9 @@ z baterią, dyskiem:
 
 Sprzęt z ery Bay Trail ma opinię kapryśnego pod Linuksem. W praktyce, na Debianie 13 jedyne
 realne przeszkody to:
-- `iw` leży w `/usr/sbin`, co nie jest domyślnie w `$PATH` zwykłego użytkownika — wywołuj pełną ścieżką
+- `iw` leży w `/usr/sbin`, co nie jest domyślnie w `$PATH` zwykłego użytkownika - wywołuj pełną ścieżką
 - firmware WiFi dla karty 7260 jest już dołączony przez `non-free-firmware` w nowoczesnych instalatorach Debiana
-- trzymaj zarówno Ethernet, jak i WiFi pod NetworkManagerem (`managed=true`) — inaczej DNS będzie się
+- trzymaj zarówno Ethernet, jak i WiFi pod NetworkManagerem (`managed=true`) - inaczej DNS będzie się
   psuł przy przełączaniu między nimi
 
 ## Instalacja
@@ -118,4 +118,4 @@ Stabilny / niska aktywność.
 
 ## Licencja
 
-MIT — zobacz [LICENSE](LICENSE).
+MIT - zobacz [LICENSE](LICENSE).
