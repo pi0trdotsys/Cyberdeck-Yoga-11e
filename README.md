@@ -1,18 +1,20 @@
 <div align="center">
 
-# yoga11e-cyberdeck
+# Cyberdeck Yoga 11e
 
-**A decade-old Lenovo Yoga 11e, stripped down to a pure-terminal dashboard.**
+**Minimalist TTY dashboard turning a Lenovo Yoga 11e into a cyberdeck · Minimalistyczny dashboard TTY zmieniający Lenovo Yoga 11e w cyberdeck**
+
+A decade-old Lenovo Yoga 11e, stripped down to a pure-terminal dashboard.
 
 No X11. No Wayland. No desktop environment. Just `tty1`, `tmux`, and Python.
+
+🇬🇧 English · [🇵🇱 Polski](README.pl.md)
 
 [![Debian](https://img.shields.io/badge/Debian-13_trixie-A81D33?style=flat-square&logo=debian&logoColor=white)](https://www.debian.org/)
 [![Python](https://img.shields.io/badge/Python-3-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
 [![tmux](https://img.shields.io/badge/tmux-persistent_session-1BB91F?style=flat-square&logo=tmux&logoColor=white)](https://github.com/tmux/tmux)
 [![Tailscale](https://img.shields.io/badge/Tailscale-mesh_networking-4B5BFF?style=flat-square&logo=tailscale&logoColor=white)](https://tailscale.com/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-000000?style=flat-square)](LICENSE)
-
-🇬🇧 English&nbsp;&nbsp;|&nbsp;&nbsp;[🇵🇱 Polski](README.pl.md)
+[![License](https://img.shields.io/github/license/pi0trdotsys/Cyberdeck-Yoga-11e?style=flat-square)](LICENSE)
 
 </div>
 
@@ -20,7 +22,7 @@ No X11. No Wayland. No desktop environment. Just `tty1`, `tmux`, and Python.
 
 ## What this is
 
-`yoga11e-cyberdeck` turns an old Lenovo Yoga 11e (Bay Trail, Celeron N2940, 4 GB RAM) into a
+`Cyberdeck-Yoga-11e` turns an old Lenovo Yoga 11e (Bay Trail, Celeron N2940, 4 GB RAM) into a
 dedicated, always-on terminal console — a live system dashboard that boots directly into a
 full-screen `tty1`, no login prompt, no graphical stack.
 
@@ -34,14 +36,6 @@ battery, disk status:
 
 ![Dashboard — full render](docs/dashboard-render.png)
 
-## Stack
-
-- **Debian 13 (trixie)** — pure console, no display server at all
-- **Python 3 + [`rich`](https://github.com/Textualize/rich)** — the dashboard itself
-- **tmux** — persistent session, survives SSH disconnects
-- **systemd** — autologin scoped to `tty1` only (`tty2`–`tty6` stay clean logins)
-- **Tailscale** — mesh access to the rest of the fleet, status shown live on the dashboard
-
 ## Features
 
 - Live system info panel (OS, kernel, uptime, packages, CPU, memory, disk, battery)
@@ -52,6 +46,14 @@ battery, disk status:
 - Top processes table
 - Shortcuts / quick-commands / recent-commands reference panels
 - Autologin scoped to `tty1` — other virtual terminals (`Alt`+`F2`..`F6`) stay untouched for normal work
+
+## Tech stack
+
+- **Debian 13 (trixie)** — pure console, no display server at all
+- **Python 3 + [`rich`](https://github.com/Textualize/rich)** — the dashboard itself
+- **tmux** — persistent session, survives SSH disconnects
+- **systemd** — autologin scoped to `tty1` only (`tty2`–`tty6` stay clean logins)
+- **Tailscale** — mesh access to the rest of the fleet, status shown live on the dashboard
 
 ## Hardware
 
@@ -70,7 +72,7 @@ the only real friction points were:
 - keep Ethernet and WiFi both under NetworkManager (`managed=true`), or you'll get inconsistent DNS
   when switching between them
 
-## Install
+## Getting started
 
 ```bash
 sudo apt install -y python3-rich python3-psutil tmux figlet cmatrix curl
@@ -109,6 +111,10 @@ hostnames show up in `tailscale status` for your own mesh.
  server   orangepipc2  ...
 (ThinkCentre)
 ```
+
+## Project status
+
+Stable / low activity.
 
 ## License
 
