@@ -2,120 +2,160 @@
 
 # Cyberdeck Yoga 11e
 
-**Minimalist TTY dashboard turning a Lenovo Yoga 11e into a cyberdeck · Minimalistyczny dashboard TTY zmieniający Lenovo Yoga 11e w cyberdeck**
-
-A decade-old Lenovo Yoga 11e, stripped down to a pure-terminal dashboard.
-
-No X11. No Wayland. No desktop environment. Just `tty1`, `tmux`, and Python.
+**Gives an old Lenovo Yoga 11e a second life as an always-on terminal with a live system dashboard.**
 
 🇬🇧 English · [🇵🇱 Polski](README.pl.md)
 
-[![Debian](https://img.shields.io/badge/Debian-13_trixie-A81D33?style=flat-square&logo=debian&logoColor=white)](https://www.debian.org/)
-[![Python](https://img.shields.io/badge/Python-3-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
-[![tmux](https://img.shields.io/badge/tmux-persistent_session-1BB91F?style=flat-square&logo=tmux&logoColor=white)](https://github.com/tmux/tmux)
-[![Tailscale](https://img.shields.io/badge/Tailscale-mesh_networking-4B5BFF?style=flat-square&logo=tailscale&logoColor=white)](https://tailscale.com/)
-[![License](https://img.shields.io/github/license/pi0trdotsys/Cyberdeck-Yoga-11e?style=flat-square)](LICENSE)
+[![CI](https://github.com/pi0trdotsys/Cyberdeck-Yoga-11e/actions/workflows/ci.yml/badge.svg)](https://github.com/pi0trdotsys/Cyberdeck-Yoga-11e/actions/workflows/ci.yml)
+![Debian 13](https://img.shields.io/badge/Debian-13-A81D33?logo=debian&logoColor=white)
+![Python 3](https://img.shields.io/badge/Python-3-3776AB?logo=python&logoColor=white)
+[![License](https://img.shields.io/github/license/pi0trdotsys/Cyberdeck-Yoga-11e)](LICENSE)
+
+[Install](#getting-started) · [Report a problem](https://github.com/pi0trdotsys/Cyberdeck-Yoga-11e/issues)
 
 </div>
 
----
+This ten-year-old laptop is too weak for a modern desktop, but more than good enough for a beautiful terminal full of information. It starts straight into a full-screen dashboard on `tty1`: no login prompt, no X11, no Wayland, no desktop environment. Just `tmux` and Python.
 
-## What this is
-
-`Cyberdeck-Yoga-11e` turns an old Lenovo Yoga 11e (Bay Trail, Celeron N2940, 4 GB RAM) into a
-dedicated, always-on terminal console - a live system dashboard that boots directly into a
-full-screen `tty1`, no login prompt, no graphical stack.
-
-It's built around a simple idea: the hardware is too weak and too old to run a modern desktop
-comfortably, but it's more than capable of being a beautiful, information-dense terminal.
+For a Raspberry Pi with a small touchscreen there is a sibling project, [Cyberdeck-RPi-4](https://github.com/pi0trdotsys/Cyberdeck-RPi-4).
 
 ## Screenshots
 
-The dashboard running on `tty1`, viewed over SSH - full SYSTEM MONITOR with
-battery, disk status:
-
-![Dashboard - full render](docs/dashboard-render.png)
+<p align="center">
+  <img src="docs/dashboard-render.png" alt="Dashboard with a Debian logo and system details, a monitor with CPU, memory, battery and disk bars, top processes, shortcuts, quick commands and recent commands" width="100%"><br>
+  <sub>The dashboard on the Yoga 11e, seen over SSH. Network speed and the state of other machines were added after this picture</sub>
+</p>
 
 ## Features
 
-- Live system info panel (OS, kernel, uptime, packages, CPU, memory, disk, battery)
-- Debian ASCII logo, colored to match hardware/software state
-- Per-core CPU load, memory/swap/battery/disk bars - all threshold-colored (green → yellow → red)
-- Network throughput (up/down)
-- Live reachability check for other machines on the Tailscale mesh
-- Top processes table
-- Shortcuts / quick-commands / recent-commands reference panels
-- Autologin scoped to `tty1` - other virtual terminals (`Alt`+`F2`..`F6`) stay untouched for normal work
-
-## Tech stack
-
-- **Debian 13 (trixie)** - pure console, no display server at all
-- **Python 3 + [`rich`](https://github.com/Textualize/rich)** - the dashboard itself
-- **tmux** - persistent session, survives SSH disconnects
-- **systemd** - autologin scoped to `tty1` only (`tty2`–`tty6` stay clean logins)
-- **Tailscale** - mesh access to the rest of the fleet, status shown live on the dashboard
-
-## Hardware
-
-| | |
-|---|---|
-| Model | Lenovo Yoga 11e (20DU) |
-| CPU | Intel Celeron N2940 (Bay Trail, 4 cores) @ 1.83 GHz |
-| RAM | 4 GB |
-| Storage | eMMC |
-| WiFi | Intel Wireless 7260 (`iwlwifi`) |
-
-Bay Trail-era hardware has a reputation for being awkward under Linux. In practice, on Debian 13
-the only real friction points were:
-- `iw` lives in `/usr/sbin`, which isn't on a regular user's `$PATH` - call it with the full path
-- WiFi firmware for the 7260 is already bundled via `non-free-firmware` in modern Debian installers
-- keep Ethernet and WiFi both under NetworkManager (`managed=true`), or you'll get inconsistent DNS
-  when switching between them
+- **The whole machine on one screen:** system, kernel, uptime, packages, processor, memory, disk and battery, refreshed every 2 seconds.
+- **Colours that mean something.** Values go from green through yellow to red as they reach their limits.
+- **Network speed** in both directions and the Wi-Fi signal.
+- **Your other machines.** The dashboard pings two computers in your Tailscale network and shows whether they answer.
+- **Top processes** by processor use.
+- **Handy panels** with quick commands and the last commands from your shell.
+- **Room for real work.** Open another `tmux` window next to the dashboard. The session survives a dropped SSH connection.
+- **Automatic login only on `tty1`.** The other consoles (`Alt`+`F2` to `F6`) stay normal.
 
 ## Getting started
 
-```bash
-sudo apt install -y python3-rich python3-psutil tmux figlet cmatrix curl
+### Install
 
+You need Debian 13 without a graphical desktop. Run this in the console as your normal user:
+
+```bash
+sudo apt install -y git python3-rich python3-psutil tmux figlet cmatrix curl iw
+git clone https://github.com/pi0trdotsys/Cyberdeck-Yoga-11e.git
+cd Cyberdeck-Yoga-11e
+
+# dashboard and tmux
 mkdir -p ~/.config/dashboard ~/.config/tmux
-cp dashboard.py       ~/.config/dashboard/dashboard.py
-cp tmux.conf          ~/.config/tmux/tmux.conf
-cp boot.sh            ~/.config/tmux/boot.sh
-cp session.sh         ~/.config/tmux/session.sh
+cp dashboard.py ~/.config/dashboard/
+cp tmux.conf boot.sh session.sh ~/.config/tmux/
 chmod +x ~/.config/dashboard/dashboard.py ~/.config/tmux/*.sh
 echo "source-file ~/.config/tmux/tmux.conf" >> ~/.tmux.conf
-
 cat profile-snippet.sh >> ~/.bash_profile
 
+# automatic login on tty1, with your user name
 sudo mkdir -p /etc/systemd/system/getty@tty1.service.d
-sudo cp getty-override.conf /etc/systemd/system/getty@tty1.service.d/override.conf
-# edit the username inside getty-override.conf first
+sed "s/--autologin piotr/--autologin $USER/" getty-override.conf \
+  | sudo tee /etc/systemd/system/getty@tty1.service.d/override.conf
 sudo systemctl daemon-reload
 sudo systemctl restart getty@tty1
 ```
 
-Edit `dashboard.py` to point `THINKCENTRE_HOST` / `ORANGEPI_HOST` (or add your own) at whatever
-hostnames show up in `tailscale status` for your own mesh.
+If your shell is zsh, add `profile-snippet.sh` to `~/.zprofile` instead.
+
+> [!WARNING]
+> With automatic login, anyone who opens the laptop gets your shell. Keep it in a safe place.
+
+### Make it yours
+
+These values are written directly in `dashboard.py`:
+
+| What | Where |
+|---|---|
+| other machines to watch | `THINKCENTRE_HOST` and `ORANGEPI_HOST`, names from `tailscale status` |
+| Wi-Fi card | `wlp1s0` in `get_wifi_signal()` |
+| laptop model and panel title | `build_info_panel()` |
+
+The battery field in the tmux bar needs the [tmux-battery](https://github.com/tmux-plugins/tmux-battery) plugin. Without it, remove `#{battery_percentage}` from `status-right` in `tmux.conf`.
+
+### Update
+
+```bash
+git pull
+cp dashboard.py ~/.config/dashboard/
+```
+
+Then press `Ctrl-C` in the dashboard window and start it again with `python3 ~/.config/dashboard/dashboard.py`.
+
+## Usage
+
+| Keys | Action |
+|---|---|
+| `Ctrl-b c` | new tmux window for work |
+| `Ctrl-b n` / `Ctrl-b p` | next / previous window |
+| `Ctrl-b h` `j` `k` `l` | move between panes |
+| `Ctrl-b r` | reload the tmux settings |
+| `Ctrl-C` | close the dashboard |
+
+The shortcuts with `Super` in the SHORTCUTS panel are only a plan. They are not connected to any keys yet.
+
+## Hardware
+
+| Part | Model |
+|---|---|
+| Laptop | Lenovo Yoga 11e (20DU) |
+| Processor | Intel Celeron N2940 (Bay Trail, 4 cores), 1.83 GHz |
+| Memory | 4 GB |
+| Storage | eMMC |
+| Wi-Fi | Intel Wireless 7260 (`iwlwifi`) |
+
+Laptops with Bay Trail processors have a reputation for being difficult under Linux. On Debian 13 only these things needed attention:
+
+- `iw` is in `/usr/sbin`, which is not in a normal user's `$PATH`, so call it with the full path.
+- The firmware for the Wi-Fi card is already in the Debian installer (`non-free-firmware`).
+- Let NetworkManager handle both the cable and Wi-Fi (`managed=true`). Otherwise DNS breaks when you switch between them.
 
 ## Architecture
 
 ```
-        yoga11e (tty1)
+      Yoga 11e (tty1)
              |
         tmux session
              |
         dashboard.py
              |
-      Tailscale mesh
-     /       |        \
- server   orangepipc2  ...
-(ThinkCentre)
+      Tailscale network
+        /         \
+    server     orangepipc2
 ```
+
+## Privacy
+
+The dashboard works on the laptop only and sends nothing out, apart from a ping to the two machines you choose. It shows the last six lines of `~/.bash_history` on the screen, so other people nearby can read them.
+
+## Tech stack
+
+- Debian 13, console only
+- Python 3 with [`rich`](https://github.com/Textualize/rich) and `psutil`
+- tmux and systemd
+- Tailscale for the connection to other machines
+
+## Development
+
+```bash
+pip install rich psutil pytest
+python -m pytest -q
+```
+
+[CI](.github/workflows/ci.yml) compiles the Python files, runs the tests and checks the syntax of the shell scripts.
 
 ## Project status
 
-Stable / low activity.
+Finished and stable, with little activity. The `Super` shortcuts are planned but not built.
 
 ## License
 
-MIT - see [LICENSE](LICENSE).
+[MIT](LICENSE)
